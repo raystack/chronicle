@@ -1,0 +1,25 @@
+.root > :first-child {
+  margin-top: 0;
+}
+
+.root > :last-child {
+  margin-bottom: 0;
+}
+
+.root p,
+.root ul,
+.root ol {
+  margin: var(--rs-space-3) 0;
+}
+
+.root ul,
+.root ol {
+  padding-left: var(--rs-space-7);
+}
+
+.root code {
+  font-family: var(--rs-font-mono);
+  background: var(--rs-color-background-neutral-secondary);
+  padding: 0 var(--rs-space-2);
+  border-radius: var(--rs-radius-1);
+}
