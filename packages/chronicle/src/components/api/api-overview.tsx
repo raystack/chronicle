@@ -9,6 +9,7 @@ import { ApiCodeSnippet } from './api-code-snippet'
 import { ApiResponsePanel } from './api-response-panel'
 import { flattenSchema, generateExampleJson, type SchemaField } from '@/lib/schema'
 import { ApiFieldSection } from './api-field-list'
+import { ApiMarkdown } from './api-markdown'
 import { toKind } from '@/lib/schema'
 import styles from './api-overview.module.css'
 
@@ -54,7 +55,7 @@ export function ApiOverview({ method, path, operation, serverUrl, auth }: ApiOve
               <h1 className={styles.title}>{operation.summary}</h1>
             )}
             {operation.description && (
-              <p className={styles.description}>{operation.description}</p>
+              <ApiMarkdown text={operation.description} className={styles.description} />
             )}
           </Flex>
           <Flex align='center' gap={3} className={styles.methodBar}>
@@ -145,7 +146,8 @@ function ResponseSection({ responses }: { responses: ResponseSectionData[] }) {
             <Menu.Content>
               {responses.map((resp) => (
                 <Menu.Item key={resp.status} onClick={() => setSelectedStatus(resp.status)}>
-                  {resp.status}{resp.description ? ` — ${resp.description}` : ''}
+                  {resp.status}
+                  {resp.description && <ApiMarkdown text={resp.description} />}
                 </Menu.Item>
               ))}
             </Menu.Content>

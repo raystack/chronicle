@@ -1,7 +1,7 @@
 import { StatusCodes } from 'http-status-codes';
 import type { OpenAPIV3 } from 'openapi-types';
 import { Navigate } from 'react-router';
-import { ApiOverview } from '@/components/api';
+import { ApiOverview, apiMarkdownToText } from '@/components/api';
 import { ApiPageSkeleton } from '@/components/api/ApiSkeleton';
 import { findApiOperation, getFirstApiUrl } from '@/lib/api-routes';
 import { Head } from '@/lib/head';
@@ -36,7 +36,11 @@ export function ApiPage({ slug }: ApiPageProps) {
 
   return (
     <>
-      <Head title={title} description={operation.description} config={config} />
+      <Head
+        title={title}
+        description={operation.description && apiMarkdownToText(operation.description)}
+        config={config}
+      />
       <ApiOverview
         method={match.method}
         path={match.path}
