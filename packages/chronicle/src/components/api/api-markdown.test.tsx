@@ -30,4 +30,8 @@ describe('apiMarkdownToText', () => {
   test('removes markdown syntax', () => {
     expect(apiMarkdownToText('**a** b')).toBe('a b');
   });
+
+  test('puts a space between blocks and lines', () => {
+    expect(apiMarkdownToText('a\nb\n\nc\n- d\n- e')).toBe('a b c d e');
+  });
 });
