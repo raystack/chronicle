@@ -17,9 +17,33 @@
   padding-left: var(--rs-space-7);
 }
 
-.root code {
+.root :not(pre) > code {
   font-family: var(--rs-font-mono);
   background: var(--rs-color-background-neutral-secondary);
   padding: 0 var(--rs-space-2);
   border-radius: var(--rs-radius-1);
+}
+
+.root pre {
+  overflow-x: auto;
+  margin: var(--rs-space-3) 0;
+  padding: var(--rs-space-3) var(--rs-space-4);
+  background: var(--rs-color-background-neutral-secondary);
+  border-radius: var(--rs-radius-2);
+  font-family: var(--rs-font-mono);
+}
+
+.root table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  margin: var(--rs-space-3) 0;
+}
+
+.root th,
+.root td {
+  border: 1px solid var(--rs-color-border-base-primary);
+  padding: var(--rs-space-2) var(--rs-space-3);
+  text-align: left;
 }

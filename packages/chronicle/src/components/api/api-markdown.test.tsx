@@ -9,8 +9,8 @@ describe('ApiMarkdown', () => {
     expect(html('**a**')).toContain('<strong>a</strong>');
   });
 
-  test('keeps a single new line as a line break', () => {
-    expect(html('a\nb')).toContain('<br/>');
+  test('treats a single new line as a soft break', () => {
+    expect(html('a\nb')).not.toContain('<br');
   });
 
   test('splits paragraphs on a blank line', () => {
@@ -21,14 +21,37 @@ describe('ApiMarkdown', () => {
     expect(html('- x')).toContain('<ul>');
   });
 
-  test('drops raw HTML', () => {
-    expect(html('<script>alert(1)</script>')).not.toContain('<script');
+  test('renders safe HTML', () => {
+    expect(html('<p>Retrieves a <b>pet</b></p>')).toContain('Retrieves a <b>pet</b>');
+  });
+
+  test('removes unsafe HTML', () => {
+    const out = html('<script>alert(1)</script><img src="x.png" onerror="alert(1)">');
+    expect(out).not.toContain('<script');
+    expect(out).not.toContain('onerror');
+  });
+
+  test('removes data: links', () => {
+    expect(html('[x](data:text/html,hi)')).not.toContain('data:');
+  });
+
+  test('does not crash on a number', () => {
+    expect(html(1.5 as unknown as string)).toContain('1.5');
   });
 });
 
 describe('apiMarkdownToText', () => {
   test('removes markdown syntax', () => {
     expect(apiMarkdownToText('**a** b')).toBe('a b');
+  });
+
+  test('keeps the text of HTML', () => {
+    expect(apiMarkdownToText('<p>Retrieves a pet</p>')).toBe('Retrieves a pet');
+    expect(apiMarkdownToText('<b>Invalid</b> status')).toBe('Invalid status');
+  });
+
+  test('removes GFM syntax', () => {
+    expect(apiMarkdownToText('~~old~~ new\n\n| a | b |\n|---|---|\n| 1 | 2 |')).toBe('old new a b 1 2');
   });
 
   test('puts a space between blocks and lines', () => {
