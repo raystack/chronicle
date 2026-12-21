@@ -4,6 +4,7 @@ import { useState, type ReactNode } from 'react'
 import { Badge, Flex } from '@raystack/apsara'
 import { ChevronDownIcon, ChevronRightIcon } from '@/components/ui/icons';
 import type { SchemaField } from '@/lib/schema'
+import { ApiMarkdown } from './api-markdown'
 import styles from './api-field-list.module.css'
 
 interface ApiFieldSectionProps {
@@ -26,7 +27,7 @@ export function ApiFieldSection({ title, fields, headerRight, description }: Api
           </Flex>
         )}
       </Flex>
-      {description && <span className={styles.statusDescription}>{description}</span>}
+      {description && <ApiMarkdown text={description} className={styles.statusDescription} />}
       <Flex direction="column" gap={5}>
         {fields.map((field) => (
           <FieldItem key={field.name} field={field} />
@@ -47,7 +48,7 @@ function FieldItem({ field }: { field: SchemaField }) {
         {field.required && <Badge variant="danger" size="micro">required</Badge>}
       </Flex>
       {field.description && (
-        <span className={styles.fieldDescription}>{field.description}</span>
+        <ApiMarkdown text={field.description} className={styles.fieldDescription} />
       )}
       {field.example !== undefined && (
         <span className={styles.fieldExample}>Example: <code>{JSON.stringify(field.example)}</code></span>
