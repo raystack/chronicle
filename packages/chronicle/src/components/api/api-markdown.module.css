@@ -6,6 +6,15 @@
   margin-bottom: 0;
 }
 
+/* Callout bodies wrap paragraphs too. */
+.root p:first-child {
+  margin-top: 0;
+}
+
+.root p:last-child {
+  margin-bottom: 0;
+}
+
 .root p,
 .root ul,
 .root ol {

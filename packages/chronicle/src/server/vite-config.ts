@@ -12,6 +12,7 @@ import remarkResolveImages from '../lib/remark-resolve-images';
 import remarkResolveLinks from '../lib/remark-resolve-links';
 import remarkReadingTime from 'remark-reading-time';
 import remarkUnusedDirectives from '../lib/remark-unused-directives';
+import { ADMONITION_TAGS, ADMONITION_TYPES } from '../lib/admonition';
 import type { Pluggable } from 'unified';
 import remarkValidateMdx from '../lib/remark-validate-mdx';
 import rehypeTableColumns from '../lib/rehype-table-columns';
@@ -233,23 +234,7 @@ export async function createViteConfig(
             ],
             remarkPlugins: [
               remarkDirective,
-              [remarkDirectiveAdmonition, {
-                tags: {
-                  CalloutContainer: 'Callout',
-                  CalloutTitle: 'CalloutTitle',
-                  CalloutDescription: 'CalloutDescription',
-                },
-                types: {
-                  note: 'accent',
-                  tip: 'accent',
-                  info: 'accent',
-                  warn: 'attention',
-                  warning: 'attention',
-                  danger: 'alert',
-                  caution: 'alert',
-                  success: 'success',
-                },
-              }],
+              [remarkDirectiveAdmonition, { tags: ADMONITION_TAGS, types: ADMONITION_TYPES }],
               remarkUnusedDirectives,
               remarkResolveLinks,
               [remarkResolveImages, { optimize: !isStaticPreset(preset) }],
