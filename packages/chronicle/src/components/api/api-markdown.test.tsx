@@ -58,3 +58,35 @@ describe('apiMarkdownToText', () => {
     expect(apiMarkdownToText('a\nb\n\nc\n- d\n- e')).toBe('a b c d e');
   });
 });
+
+describe('ApiMarkdown callouts', () => {
+  test.each([
+    ['info', 'accent'],
+    ['warning', 'attention'],
+    ['danger', 'alert'],
+    ['success', 'success'],
+  ])(':::%s renders a %s callout', (name, type) => {
+    const out = html(`:::${name}\nBody\n:::`);
+    expect(out).toContain('Body');
+    expect(out).toContain(type);
+    expect(out).not.toContain(':::');
+  });
+
+  test('shows the title', () => {
+    expect(html(':::warning[Rate limit]\nMax **10**.\n:::')).toContain('<strong>Rate limit</strong>');
+  });
+
+  test('keeps colons in normal text', () => {
+    expect(html('Scope read:pets on host:8080')).toContain('read:pets on host:8080');
+  });
+
+  test('renders a blockquote as a callout', () => {
+    const out = html('> quoted');
+    expect(out).not.toContain('<blockquote');
+    expect(out).toContain('quoted');
+  });
+
+  test('plain text has no directive syntax', () => {
+    expect(apiMarkdownToText(':::warning[Rate limit]\nMax 10.\n:::')).toBe('Rate limit Max 10.');
+  });
+});
